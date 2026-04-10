@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Carmine Prestipino</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Librerie esterne -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Admin Gate (Login) - INTTOCCABILE -->
+    <div id="admin-gate">
+        <div class="box">
+            <h2>Area Riservata</h2>
+            <p>Inserisci la password per accedere</p>
+            <input type="password" id="adminPass" class="input" placeholder="Password">
+            <button id="loginBtn" class="btn mt-10 w-full">Accedi</button>
+            <p id="loginMsg" style="color:red; margin-top:10px; font-size:13px;"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard (Nascosta fino al login) -->
+    <div id="dashboard" class="hidden">
+        <nav class="header">
+            <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+                <a href="gallery.html" class="logo">Wedding<span class="logo-accent">Gallery</span></a>
+                <div class="flex gap-10">
+                    <a href="gallery.html" target="_blank">Galleria</a>
+                    <!-- ✅ FIX: adminLogout() invece di logout() -->
+                    <a href="#" onclick="adminLogout(); return false;" style="margin-left:15px">Esci</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container mt-20">
+            <h2>Dashboard</h2>
+            
+            <!-- ➕ Form Nuovo Evento -->
+            <section class="mb-20" style="background:var(--light-bg);padding:20px;border-radius:8px">
+                <h3>➕ Nuovo Evento</h3>
+                <div class="flex gap-10 mt-20 flex-wrap">
+                    <input type="text" id="newEventName" class="input" placeholder="Nome Evento *" style="min-width:200px">
+                    <input type="date" id="newEventDate" class="input" style="min-width:150px">
+                    <input type="text" id="newEventCode" class="input" placeholder="Codice (opzionale)" maxlength="20">
+                </div>
+                <button type="button" class="btn mt-20" onclick="createNewEvent()">Crea Evento</button>
+            </section>
+
+            <!-- 🔐 Sicurezza - RIMOSSO PER SICUREZZA (gestisci password via SQL) -->
+            <!-- Se vuoi riabilitarlo, decommenta il blocco sotto -->
+            <!--
+            <section class="mb-20" style="background:var(--light-bg);padding:20px;border-radius:8px">
+                <h3>🔐 Sicurezza</h3>
+                <p style="font-size:13px;color:#666;margin-bottom:10px">Cambia la password di accesso.</p>
+                <input type="password" id="newAdminPass" class="input" placeholder="Nuova password" style="max-width:300px">
+                <button type="button" class="btn mt-10" onclick="changePassword()">💾 Salva Password</button>
+            </section>
+            -->
+
+            <!-- 📋 Lista Eventi -->
+            <section>
+                <div class="flex" style="justify-content:space-between;align-items:center;margin-bottom:15px">
+                    <h3>📋 Eventi</h3>
+                    <div class="flex gap-10">
+                        <button class="btn btn-sm" onclick="loadEvents()">🔄 Aggiorna</button>
+                        <button class="btn btn-outline btn-sm" onclick="loadTrash()">🗑️ Cestino</button>
+                    </div>
+                </div>
+                <div id="eventList" class="mt-20">
+                    <p style="text-align:center;color:#999;">Caricamento...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            © <span id="y"></span> Carmine Prestipino
+        </footer>
+    </div>
+
+    <!-- ✅ Path corretto: js/admin.js -->
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

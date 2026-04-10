@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Gallery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;justify-content:space-between;width:100%">
+      <a href="/" class="logo"><img src="logo.png" alt="Logo" style="height:40px"></a>
+      <div><a href="https://carmineprestipino.it/wedding" target="_blank">Sito</a></div>
+    </div>
+  </header>
+  <main class="login-wrapper">
+    <div class="container">
+      <div class="login-box">
+        <h1>Benvenuto</h1>
+        <p style="margin:15px 0">Inserisci il codice evento per accedere alla galleria.</p>
+        <input type="text" id="eventCode" class="input" placeholder="Es: matr-mario" style="margin-bottom:15px" maxlength="20">
+        <button id="loginBtn" class="btn" style="width:100%" type="button">Accedi</button>
+        <p id="msg" style="margin-top:10px;font-size:14px;min-height:20px"></p>
+      </div>
+    </div>
+  </main>
+  <footer>© <span id="y"></span> Carmine Prestipino <a href="admin.html" style="margin-left:10px">Admin</a></footer>
+  <script type="module">
+    import { supabase } from './js/supabaseClient.js';
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('eventCode').addEventListener('keypress', (e) => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const code = document.getElementById('eventCode').value.trim();
+      const msg = document.getElementById('msg');
+      if (!code) { msg.style.color = 'var(--error)'; msg.textContent = 'Inserisci un codice.'; return; }
+      msg.style.color = 'var(--body-text)'; msg.textContent = 'Verifica...';
+      const { data, error } = await supabase.from('events').select('id, status').ilike('code', code).is('deleted_at', null).maybeSingle();
+      if (error || !data) { msg.style.color = 'var(--error)'; msg.textContent = 'Codice non valido o evento non attivo.'; return; }
+      sessionStorage.setItem('eventId', data.id);
+      window.location.href = `gallery.html?event=${data.id}`;
+    });
+  </script>
+</body>
+</html>

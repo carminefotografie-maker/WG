@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galleria | Carmine Prestipino</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;justify-content:space-between;width:100%">
+      <a href="/" class="logo"><img src="logo.png" alt="Logo" style="height:40px"></a>
+      <div>
+        <a href="admin.html">Admin</a>
+        <a href="https://carmineprestipino.it/wedding" target="_blank">Sito</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modal Nome -->
+  <div id="nameModal" class="lightbox" style="background:rgba(26,26,26,0.95);z-index:2000">
+    <div class="login-box">
+      <h3>Benvenuto!</h3>
+      <p style="margin:10px 0;font-size:14px">Come ti chiami? (opzionale)</p>
+      <input type="text" id="guestName" class="input" style="margin-bottom:15px" maxlength="30" placeholder="Il tuo nome">
+      <button id="enterBtn" class="btn" style="width:100%" type="button">Entra nella galleria</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Banner Stato -->
+    <div id="statusBanner" class="status-banner red">
+      <span id="sIcon" style="font-size:24px">🔴</span>
+      <div>
+        <strong id="sText">Galleria in aggiornamento</strong>
+        <p id="sDesc" style="font-size:14px;margin-top:5px">Le foto saranno presto disponibili.</p>
+        <a id="shopBtn" href="#" target="_blank" class="btn btn-sm mt-10" style="display:none" type="button">🖼️ Vai allo Shop</a>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div id="countdownBox" class="hidden text-center mt-20">
+      <p style="margin-bottom:8px">Disponibile fino a:</p>
+      <div id="countdown" style="font-size:24px;font-weight:600;color:var(--primary)"></div>
+      <label style="font-size:14px;margin-top:15px;display:block;cursor:pointer">
+        <input type="checkbox" id="notifyCheck" style="margin-right:6px"> Avvisami via email quando scade
+      </label>
+      <div id="emailForm" class="hidden mt-10">
+        <input type="email" id="emailIn" class="input" placeholder="tua@email.com" style="max-width:250px;display:inline-block">
+        <button id="saveEmail" class="btn btn-sm" type="button">Iscrivimi</button>
+      </div>
+    </div>
+
+    <!-- Upload (STRICT: nessun form, solo bottoni type="button") -->
+    <div id="uploadSection" class="mb-20">
+      <h3>Condividi le tue foto</h3>
+      <div id="dropZone" class="upload-area mt-20">
+        <p style="margin-bottom:10px">Trascina qui le foto o</p>
+        <button type="button" id="chooseFileBtn" class="btn btn-outline">Scegli file</button>
+        <input type="file" id="fileIn" accept="image/*" multiple class="hidden">
+        <p id="upStatus" style="margin-top:15px;font-size:13px;min-height:18px;color:var(--body-text)"></p>
+      </div>
+    </div>
+
+    <!-- Griglia -->
+    <h2 style="margin:30px 0 10px">Galleria <span id="pCount" style="font-size:16px;color:#999;font-weight:400"></span></h2>
+    <div id="grid" class="gallery-grid">
+      <p style="grid-column:1/-1;text-align:center;padding:30px;color:#999">Caricamento...</p>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <span class="lightbox-close" id="lbClose" type="button">&times;</span>
+    <img id="lbImg" src="" alt="Foto ingrandita">
+    <span class="lightbox-nav" id="lbPrev" style="left:10px" type="button">❮</span>
+    <span class="lightbox-nav" id="lbNext" style="right:10px" type="button">❯</span>
+    <div class="comments-box">
+      <h4 style="color:white;margin-bottom:10px;font-family:var(--font-body)">Commenti</h4>
+      <div id="commList"></div>
+      <form id="commForm" class="comment-form">
+        <input type="text" id="commText" placeholder="Scrivi un commento..." required maxlength="200">
+        <button type="submit" class="btn btn-sm" type="submit">Invia</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>© <span id="y"></span> Carmine Prestipino</footer>
+  <script type="module" src="js/gallery.js"></script>
+</body>
+</html>
